@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden; /* Evita scroll horizontal en móviles */
+}
+
+/* Animaciones personalizadas */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+.slogan-animate-mobile {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Utilitarios específicos */
+.font-sans { font-family: 'Inter', sans-serif; }
+.font-serif { font-family: 'Newsreader', serif; }
+
+/* Parallax Classes */
+.parallax-hero {
+  background-image: url('https://automatizaia.net/wp-content/uploads/2025/11/robot-futurista-inteligencia-artificial-automatiza-ia.webp-scaled.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+
+.parallax-contact {
+  background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+
+.parallax-tech {
+  background-image: url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+
+@media (min-width: 768px) {
+  .parallax-hero, .parallax-contact, .parallax-tech { background-attachment: fixed; }
+}
+
+/* Efectos visuales */
+.clip-cyborg {
+   clip-path: polygon(15% 0, 100% 0, 100% 85%, 85% 100%, 0 100%, 0 15%);
+}
+
+.human-tech-filter {
+   filter: contrast(110%) saturate(120%);
+}
+
+/* Área segura para iPhone en la parte inferior */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Scrollbar personalizado */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 20px;
+}
